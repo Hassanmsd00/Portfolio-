@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en" class="text-[62.5%] scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My personal portfolio website Using Tailwind CSS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome & Boxicons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Style Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-dark': '#1f242d',
+                        'bg-second': '#323946',
+                        'main-neon': '#7cf03d',
+                    },
+                    animation: {
+                        'spin-clockwise': 'spin-cw 6s linear infinite',
+                        'spin-counter': 'spin-ccw 6s linear infinite',
+                    },
+                    keyframes: {
+                        'spin-cw': {
+                            '100%': { transform: 'rotate(360deg)' },
+                        },
+                        'spin-ccw': {
+                            '100%': { transform: 'rotate(-360deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes show-content {
+            100% {
+                visibility: visible;
+                opacity: 1;
+            }
+        }
+
+        @keyframes display-text {
+
+            25%,
+            100% {
+                display: none;
+            }
+        }
+
+        @keyframes fill-text {
+
+            10%,
+            100% {
+                width: 0;
+            }
+
+            70%,
+            90% {
+                width: 100%;
+            }
+        }
+
+        @keyframes rotate-border {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes show-bars {
+            100% {
+                transform: translateY(0%);
+            }
+        }
+
+        .animate-show-content {
+            animation: show-content 1.5s linear forwards;
+        }
+
+        .animate-display-text {
+            animation: display-text 16s linear infinite;
+        }
+
+        .text-stroke {
+            -webkit-text-stroke: .7px #7cf03d;
+        }
+
+        .animate-rotate-border {
+            animation: rotate-border 10s linear infinite;
+        }
+
+        .animate-show-bars {
+            animation: show-bars .5s ease-in-out forwards;
+        }
+
+        /* Custom dynamic scrollbars */
+        .resume-list::-webkit-scrollbar {
+            width: 0.7rem;
+        }
+
+        .resume-list::-webkit-scrollbar-thumb {
+            background: transparent;
+            border-radius: 1rem;
+        }
+
+        .resume-list:hover::-webkit-scrollbar-thumb {
+            background: #7cf03d;
+        }
+
+        @keyframes hide-container {
+            100% {
+                display: none;
+                visibility: hidden;
+            }
+        }
+
+        .animate-vanish {
+            animation: hide-container 0s linear forwards;
+            animation-delay: 1.6s;
+            /* Hidden right after the bars finish lifting */
+        }
+    </style>
+</head>
+
+<body class="bg-bg-dark text-white font-family: 'Inter', sans-serif; antialiased overflow-x-hidden min-h-screen">
+
+    <!-- ______________NAVBAR_______________ -->
+<nav
+    class="fixed top-0 left-0 w-full px-[9%] py-6 flex items-center justify-between z-[100] 
+    bg-bg-dark/60 backdrop-blur-lg border-b border-gray-800">
+
+    <!-- Logo -->
+    <a href="#" 
+        class="text-[30px] font-bold text-main-neon">
+        HN.
+    </a>
+
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex items-center">
+
+        <li class="ml-[30px]">
+            <a href="#home"
+                class="text-[16px] font-medium text-main-neon transition duration-500">
+                Home
+            </a>
+        </li>
+
+        <li class="ml-[30px]">
+            <a href="#services"
+                class="text-[16px] font-medium hover:text-main-neon transition duration-500">
+                Services
+            </a>
+        </li>
+
+        <li class="ml-[30px]">
+            <a href="#about"
+                class="text-[16px] font-medium hover:text-main-neon transition duration-500">
+                About
+            </a>
+        </li>
+
+        <li class="ml-[30px]">
+            <a href="#projects"
+                class="text-[16px] font-medium hover:text-main-neon transition duration-500">
+                Projects
+            </a>
+        </li>
+
+        <li class="ml-[30px]">
+            <a href="#contact"
+                class="text-[16px] font-medium hover:text-main-neon transition duration-500">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+
+
+    <!-- Mobile Menu Button -->
+    <button id="menu-btn"
+        class="md:hidden text-white text-[30px]">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+</nav>
+
+
+
+<!-- Mobile Menu -->
+
+<div id="mobile-menu"
+    class="fixed top-[80px] right-0 w-[80%] h-screen bg-bg-dark/95 backdrop-blur-lg
+    translate-x-full transition duration-500 z-[99] md:hidden">
+
+
+    <ul class="flex flex-col items-center mt-10 gap-8">
+
+
+        <li>
+            <a href="#home"
+                class="text-[22px] hover:text-main-neon transition">
+                Home
+            </a>
+        </li>
+
+
+        <li>
+            <a href="#services"
+                class="text-[22px] hover:text-main-neon transition">
+                Services
+            </a>
+        </li>
+
+
+        <li>
+            <a href="#about"
+                class="text-[22px] hover:text-main-neon transition">
+                About
+            </a>
+        </li>
+
+
+        <li>
+            <a href="#projects"
+                class="text-[22px] hover:text-main-neon transition">
+                Projects
+            </a>
+        </li>
+
+
+        <li>
+            <a href="#contact"
+                class="text-[22px] hover:text-main-neon transition">
+                Contact
+            </a>
+        </li>
+
+
+    </ul>
+
+</div>
+
+    <!-- ______________BARS ANIMATION_______________ -->
+    <div class="bars-animation absolute inset-0 flex z-[-1] pointer-events-none overflow-hidden animate-vanish">
+        <div class="bar w-full h-full bg-[#0c1818] -translate-y-full animate-show-bars"
+            style="--i:6; animation-delay: calc(0.1s * 6);"></div>
+        <div class="bar w-full h-full bg-[#0c1818] -translate-y-full animate-show-bars"
+            style="--i:5; animation-delay: calc(0.1s * 5);"></div>
+        <div class="bar w-full h-full bg-[#0c1818] -translate-y-full animate-show-bars"
+            style="--i:4; animation-delay: calc(0.1s * 4);"></div>
+        <div class="bar w-full h-full bg-[#0c1818] -translate-y-full animate-show-bars"
+            style="--i:3; animation-delay: calc(0.1s * 3);"></div>
+        <div class="bar w-full h-full bg-[#0c1818] -translate-y-full animate-show-bars"
+            style="--i:2; animation-delay: calc(0.1s * 2);"></div>
+        <div class="bar w-full h-full bg-[#0c1818] -translate-y-full animate-show-bars"
+            style="--i:1; animation-delay: calc(0.1s * 1);"></div>
+    </div>
+
+    <!-- ______________HOME SECTION_______________ -->
+    <section
+    class="home min-h-screen flex flex-col-reverse lg:flex-row gap-10 items-center justify-center 
+    px-6 sm:px-[5%] lg:px-[9%] pt-[100px] text-white 
+    invisible opacity-0 animate-show-content [animation-delay:1.2s]">
+
+
+    <!-- Content -->
+    <div class="home-info flex-1 text-center lg:text-left">
+
+
+        <h1 
+            class="text-[38px] sm:text-[48px] lg:text-[55px] font-bold leading-tight">
+            Hassan Abid
+        </h1>
+
+
+        <h2 
+            class="inline-block text-[24px] sm:text-[28px] lg:text-[32px] mt-2 font-bold">
+
+            I'm a
+
+            <span id="typing-text" 
+            class="text-transparent text-stroke">
+            </span>
+
+        </h2>
+
+
+
+        <p 
+        class="text-[1.4rem] sm:text-[1.5rem] lg:text-[1.6rem] 
+        my-5 mb-8 text-gray-300 leading-relaxed max-w-3xl mx-auto lg:mx-0">
+
+            I'm Hassan Abid, a Front-End Developer who likes creating modern,
+            responsive, and visually engaging websites. I specialize in React,
+            JavaScript, Tailwind CSS, and modern web technologies to build fast,
+            user-friendly experiences. I transform creative ideas into functional
+            digital products while focusing on performance, clean code, and solving
+            real-world business problems.
+
+        </p>
+
+
+
+
+        <!-- Buttons -->
+        <div 
+        class="btn-sci flex flex-wrap justify-center lg:justify-start items-center gap-5">
+
+
+            <a href="src/Hassan Mehsud _ Front-End Developer Resume.pdf" download id="resume-btn"
+            class="px-8 py-3 bg-main-neon border-2 border-main-neon rounded-full 
+            shadow-[0_0_10px_#7cf03d] text-[1.5rem] font-semibold 
+            text-[#1f2b2d] transition duration-500 
+            hover:bg-transparent hover:text-main-neon hover:shadow-none">
+
+                Download CV
+
+            </a>
+
+
+
+            <!-- Social Icons -->
+            <div class="sci flex gap-3">
+
+
+                <a href="https://www.facebook.com/profile.php?id=100091815220150"
+                class="inline-flex p-3 border-2 border-main-neon 
+                text-main-neon rounded-full text-xl 
+                transition duration-500 hover:bg-main-neon 
+                hover:text-[#1f2b2d]">
+
+                    <i class="fa-brands fa-facebook"></i>
+
+                </a>
+
+
+
+                <a href="https://www.instagram.com/gemsby__hassan?utm_source=qr"
+                class="inline-flex p-3 border-2 border-main-neon 
+                text-main-neon rounded-full text-xl 
+                transition duration-500 hover:bg-main-neon 
+                hover:text-[#1f2b2d]">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                </a>
+
+
+
+                <a href="www.tiktok.com/@orktechs.llc"
+                class="inline-flex p-3 border-2 border-main-neon 
+                text-main-neon rounded-full text-xl 
+                transition duration-500 hover:bg-main-neon 
+                hover:text-[#1f2b2d]">
+
+                    <i class="fa-brands fa-tiktok"></i>
+
+                </a>
+
+
+
+                <a href="https://www.linkedin.com/in/hassan-mehsud-618185426"
+                class="inline-flex p-3 border-2 border-main-neon 
+                text-main-neon rounded-full text-xl 
+                transition duration-500 hover:bg-main-neon 
+                hover:text-[#1f2b2d]">
+
+                    <i class="fa-brands fa-linkedin"></i>
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- Profile Image -->
+
+    <div class="home-img flex-shrink-0">
+
+
+        <div
+        class="img-box relative flex items-center justify-center 
+        w-[65vw] h-[65vw] 
+        sm:w-[45vw] sm:h-[45vw]
+        md:w-[35vw] md:h-[35vw]
+        lg:w-[26vw] lg:h-[26vw]
+        rounded-full p-1 overflow-hidden
+
+        before:content-[''] 
+        before:absolute 
+        before:w-[500px] 
+        before:h-[500px]
+        before:bg-[conic-gradient(transparent,transparent,transparent,#7cf03d)]
+        before:animate-spin-clockwise
+
+        after:content-['']
+        after:absolute
+        after:w-[500px]
+        after:h-[500px]
+        after:bg-[conic-gradient(transparent,transparent,transparent,#7cf03d)]
+        after:animate-spin-counter
+        after:[animation-delay:-3s]">
+
+
+            <div
+            class="img-item relative w-full h-full 
+            bg-[#142f2d] rounded-full 
+            flex justify-center z-10 
+            overflow-hidden border-[0.1px] border-[#142f2d]">
+
+
+                <img 
+                src="./src/1785319934156.jfif" 
+                alt="Profile image"
+                class="absolute w-[18] h-[18] object-cover mix-blend-lighten">
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</section>
+
+    <!-- ______________SERVICES SECTION_______________ -->
+    <section class="services px-[9%] py-16">
+        <h2 class="text-[4.2rem] text-center mb-8 font-bold">My <span class="text-main-neon">Services</span></h2>
+        <div class="services-container grid grid-cols-[repeat(auto-fit,minmax(30rem,1fr))] gap-8">
+            <div
+                class="services-box group p-[3rem_2.5rem] bg-bg-second border-[0.2px] border-bg-second rounded-[1rem] transition duration-500 hover:border-main-neon hover:scale-[1.02]">
+                <div class="icon flex justify-between items-center">
+                    <i class="bx bx-code-alt text-[3.5rem] transition duration-500 group-hover:text-main-neon"></i>
+                    <a href="#"
+                        class="inline-block bg-white rounded-full p-4 transition duration-500 group-hover:bg-main-neon">
+                        <i
+                            class="bx bx-arrow-back text-[2rem] text-bg-dark block rotate-[225deg] transition duration-500 group-hover:rotate-[180deg]"></i>
+                    </a>
+                </div>
+                <h3 class="text-[2rem] my-2 mb-8 font-bold transition duration-500 group-hover:text-main-neon">Web
+                    Developer</h3>
+                <p class="text-[1.2rem] text-gray-300">I create fast, responsive, and modern websites that help
+                    businesses grow
+                    and build a strong online presence.</p>
+            </div>
+
+            <div
+                class="services-box group p-[3rem_2.5rem] bg-bg-second border-[0.2px] border-bg-second rounded-[1rem] transition duration-500 hover:border-main-neon hover:scale-[1.02]">
+                <div class="icon flex justify-between items-center">
+                    <i class="bx bxs-paint text-[3.5rem] transition duration-500 group-hover:text-main-neon"></i>
+                    <a href="#"
+                        class="inline-block bg-white rounded-full p-4 transition duration-500 group-hover:bg-main-neon">
+                        <i
+                            class="bx bx-arrow-back text-[2rem] text-bg-dark block rotate-[225deg] transition duration-500 group-hover:rotate-[180deg]"></i>
+                    </a>
+                </div>
+                <h3 class="text-[2rem] my-2 mb-8 font-bold transition duration-500 group-hover:text-main-neon">UI/UX
+                    Designer</h3>
+                <p class="text-[1.2rem] text-gray-300">I design clean and user-friendly interfaces that provide better
+                    experiences
+                    and keep users engaged.</p>
+            </div>
+
+            <div
+                class="services-box group p-[3rem_2.5rem] bg-bg-second border-[0.2px] border-bg-second rounded-[1rem] transition duration-500 hover:border-main-neon hover:scale-[1.02]">
+                <div class="icon flex justify-between items-center">
+                    <i class="bx bx-palette text-[3.5rem] transition duration-500 group-hover:text-main-neon"></i>
+                    <a href="#"
+                        class="inline-block bg-white rounded-full p-4 transition duration-500 group-hover:bg-main-neon">
+                        <i
+                            class="bx bx-arrow-back text-[2rem] text-bg-dark block rotate-[225deg] transition duration-500 group-hover:rotate-[180deg]"></i>
+                    </a>
+                </div>
+                <h3 class="text-[2rem] my-2 mb-8 font-bold transition duration-500 group-hover:text-main-neon">Backend
+                    Developer</h3>
+                <p class="text-[1.2rem] text-gray-300">I build secure and scalable backend systems with APIs and
+                    databases to
+                    power modern applications.</p>
+            </div>
+            <!-- Full Stack Development -->
+            <div
+                class="services-box group p-[3rem_2.5rem] bg-bg-second border-[0.2px] border-bg-second rounded-[1rem] transition duration-500 hover:border-main-neon hover:scale-[1.02]">
+
+                <div class="icon flex justify-between items-center">
+                    <i class="bx bx-layer text-[3.5rem] transition duration-500 group-hover:text-main-neon"></i>
+
+                    <a href="#"
+                        class="inline-block bg-white rounded-full p-4 transition duration-500 group-hover:bg-main-neon">
+                        <i
+                            class="bx bx-arrow-back text-[2rem] text-bg-dark block rotate-[225deg] transition duration-500 group-hover:rotate-[180deg]"></i>
+                    </a>
+                </div>
+
+                <h3 class="text-[2rem] my-2 mb-8 font-bold transition duration-500 group-hover:text-main-neon">
+                    Full Stack Developer
+                </h3>
+
+                <p class="text-[1.2rem] text-gray-300">
+                    I develop complete web applications with modern frontend and backend technologies.
+                </p>
+
+            </div>
+
+
+            <!-- E-Commerce Development -->
+            <div
+                class="services-box group p-[3rem_2.5rem] bg-bg-second border-[0.2px] border-bg-second rounded-[1rem] transition duration-500 hover:border-main-neon hover:scale-[1.02]">
+
+                <div class="icon flex justify-between items-center">
+                    <i class="bx bx-cart text-[3.5rem] transition duration-500 group-hover:text-main-neon"></i>
+
+                    <a href="#"
+                        class="inline-block bg-white rounded-full p-4 transition duration-500 group-hover:bg-main-neon">
+                        <i
+                            class="bx bx-arrow-back text-[2rem] text-bg-dark block rotate-[225deg] transition duration-500 group-hover:rotate-[180deg]"></i>
+                    </a>
+                </div>
+
+                <h3 class="text-[2rem] my-2 mb-8 font-bold transition duration-500 group-hover:text-main-neon">
+                    E-Commerce Development
+                </h3>
+
+                <p class="text-[1.2rem] text-gray-300">
+                    I create professional online stores with smooth shopping experiences.
+                </p>
+
+            </div>
+
+
+            <!-- API Development -->
+            <div
+                class="services-box group p-[3rem_2.5rem] bg-bg-second border-[0.2px] border-bg-second rounded-[1rem] transition duration-500 hover:border-main-neon hover:scale-[1.02]">
+
+                <div class="icon flex justify-between items-center">
+                    <i class="bx bx-transfer text-[3.5rem] transition duration-500 group-hover:text-main-neon"></i>
+
+                    <a href="#"
+                        class="inline-block bg-white rounded-full p-4 transition duration-500 group-hover:bg-main-neon">
+                        <i
+                            class="bx bx-arrow-back text-[2rem] text-bg-dark block rotate-[225deg] transition duration-500 group-hover:rotate-[180deg]"></i>
+                    </a>
+                </div>
+
+                <h3 class="text-[2rem] my-2 mb-8 font-bold transition duration-500 group-hover:text-main-neon">
+                    API Development
+                </h3>
+
+                <p class="text-[1.2rem] text-gray-300">
+                    I build powerful APIs that connect applications and manage data efficiently.
+                </p>
+
+            </div>
+
+
+            <!-- Responsive Design -->
+            <div
+                class="services-box group p-[3rem_2.5rem] bg-bg-second border-[0.2px] border-bg-second rounded-[1rem] transition duration-500 hover:border-main-neon hover:scale-[1.02]">
+
+                <div class="icon flex justify-between items-center">
+                    <i class="bx bx-mobile-alt text-[3.5rem] transition duration-500 group-hover:text-main-neon"></i>
+
+                    <a href="#"
+                        class="inline-block bg-white rounded-full p-4 transition duration-500 group-hover:bg-main-neon">
+                        <i
+                            class="bx bx-arrow-back text-[2rem] text-bg-dark block rotate-[225deg] transition duration-500 group-hover:rotate-[180deg]"></i>
+                    </a>
+                </div>
+
+                <h3 class="text-[2rem] my-2 mb-8 font-bold transition duration-500 group-hover:text-main-neon">
+                    Responsive Design
+                </h3>
+
+                <p class="text-[1.2rem] text-gray-300">
+                    I design websites that work perfectly on every device and screen size.
+                </p>
+
+            </div>
+
+
+            <!-- Website Optimization -->
+            <div
+                class="services-box group p-[3rem_2.5rem] bg-bg-second border-[0.2px] border-bg-second rounded-[1rem] transition duration-500 hover:border-main-neon hover:scale-[1.02]">
+
+                <div class="icon flex justify-between items-center">
+                    <i class="bx bx-rocket text-[3.5rem] transition duration-500 group-hover:text-main-neon"></i>
+
+                    <a href="#"
+                        class="inline-block bg-white rounded-full p-4 transition duration-500 group-hover:bg-main-neon">
+                        <i
+                            class="bx bx-arrow-back text-[2rem] text-bg-dark block rotate-[225deg] transition duration-500 group-hover:rotate-[180deg]"></i>
+                    </a>
+                </div>
+
+                <h3 class="text-[2rem] my-2 mb-8 font-bold transition duration-500 group-hover:text-main-neon">
+                    Website Optimization
+                </h3>
+
+                <p class="text-[1.2rem] text-gray-300">
+                    I improve website speed, performance, and overall user experience.
+                </p>
+
+            </div>
+
+
+            <!-- Website Maintenance -->
+            <div
+                class="services-box group p-[3rem_2.5rem] bg-bg-second border-[0.2px] border-bg-second rounded-[1rem] transition duration-500 hover:border-main-neon hover:scale-[1.02]">
+
+                <div class="icon flex justify-between items-center">
+                    <i class="bx bx-support text-[3.5rem] transition duration-500 group-hover:text-main-neon"></i>
+
+                    <a href="#"
+                        class="inline-block bg-white rounded-full p-4 transition duration-500 group-hover:bg-main-neon">
+                        <i
+                            class="bx bx-arrow-back text-[2rem] text-bg-dark block rotate-[225deg] transition duration-500 group-hover:rotate-[180deg]"></i>
+                    </a>
+                </div>
+
+                <h3 class="text-[2rem] my-2 mb-8 font-bold transition duration-500 group-hover:text-main-neon">
+                    Website Maintenance
+                </h3>
+
+                <p class="text-[1.2rem] text-gray-300">
+                    I provide updates, fixes, and support to keep websites running smoothly.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ______________RESUME SECTION (FULLY COMPLETED)_______________ -->
+    <section class="resume px-[9%] py-16">
+        <div class="resume-container grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-[5rem]">
+
+            <div class="resume-box flex flex-col justify-start">
+                <h2 class="text-[4.5rem] font-bold">Why Hire Me?</h2>
+                <p class="text-[1.6rem] text-gray-400 mt-4 mb-8 leading-relaxed">I create modern, scalable, and
+                    high-performance web experiences that help
+                    businesses grow online with clean code, responsive designs, and user-focused solutions.</p>
+
+                <div class="flex flex-col gap-4">
+                    <button data-tab="experience"
+                        class="resume-btn w-full h-[5.5rem] bg-bg-second border border-main-neon text-main-neon text-[1.6rem] font-semibold rounded-xl cursor-pointer transition-all duration-300 shadow-[0_0_15px_rgba(124,240,61,0.1)]">Experience</button>
+                    <button data-tab="education"
+                        class="resume-btn w-full h-[5.5rem] bg-bg-second/40 border border-gray-700/60 text-white text-[1.6rem] font-semibold rounded-xl cursor-pointer transition-all duration-300 hover:border-main-neon/50 hover:text-main-neon">Education</button>
+                    <button data-tab="skills"
+                        class="resume-btn w-full h-[5.5rem] bg-bg-second/40 border border-gray-700/60 text-white text-[1.6rem] font-semibold rounded-xl cursor-pointer transition-all duration-300 hover:border-main-neon/50 hover:text-main-neon">Skills</button>
+                    <button data-tab="about"
+                        class="resume-btn w-full h-[5.5rem] bg-bg-second/40 border border-gray-700/60 text-white text-[1.6rem] font-semibold rounded-xl cursor-pointer transition-all duration-300 hover:border-main-neon/50 hover:text-main-neon">About
+                        Me</button>
+                </div>
+            </div>
+
+            <div class="resume-box min-h-[55rem]">
+
+                <div id="experience" class="resume-detail block">
+                    <h2 class="text-[3.5rem] font-bold mb-2">Work <span class="text-main-neon">Experience</span></h2>
+                    <p class="text-[1.6rem] text-gray-400 mb-10">My professional journey building responsive web
+                        architecture.</p>
+
+                    <div
+                        class="resume-list relative border-l-2 border-gray-700/70 ml-4 pl-8 space-y-12 max-h-[45rem] overflow-y-auto pr-4">
+                        <div
+                            class="resume-item group relative bg-bg-second/30 border border-gray-700/40 rounded-2xl p-8 hover:border-main-neon/40 hover:bg-bg-second/50 transition-all duration-300 shadow-xl">
+                            <div
+                                class="absolute -left-[4.1rem] top-9 w-6 h-6 bg-bg-dark border-4 border-gray-600 rounded-full group-hover:border-main-neon group-hover:shadow-[0_0_10px_#7cf03d] transition-all duration-300 z-10">
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span
+                                    class="text-main-neon font-bold text-[1.4rem] tracking-wider uppercase bg-main-neon/10 px-3 py-1 rounded-md">2025
+                                    - Present</span>
+                                <span class="text-gray-400 text-[1.4rem] font-medium"><i
+                                        class="bx bx-map ml-1 text-main-neon"></i> Remote</span>
+                            </div>
+                            <h3
+                                class="text-[2.4rem] font-bold text-white tracking-tight group-hover:text-main-neon transition-colors duration-300">
+                                Senior Frontend Architect</h3>
+                            <h4 class="text-[1.6rem] text-gray-300 font-medium mb-4">abc corp</h4>
+                            <p class="text-[1.45rem] text-gray-400 leading-relaxed">Spearheaded the development of a
+                                next-generation SaaS dashboard system layout. Optimized performance metrics and built
+                                scalable UI asset libraries using custom Tailwind architectures.</p>
+                        </div>
+
+                        <div
+                            class="resume-item group relative bg-bg-second/30 border border-gray-700/40 rounded-2xl p-8 hover:border-main-neon/40 hover:bg-bg-second/50 transition-all duration-300 shadow-xl">
+                            <div
+                                class="absolute -left-[4.1rem] top-9 w-6 h-6 bg-bg-dark border-4 border-gray-600 rounded-full group-hover:border-main-neon group-hover:shadow-[0_0_10px_#7cf03d] transition-all duration-300 z-10">
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span
+                                    class="text-main-neon font-bold text-[1.4rem] tracking-wider uppercase bg-main-neon/10 px-3 py-1 rounded-md">2024
+                                    - 2025</span>
+                                <span class="text-gray-400 text-[1.4rem] font-medium"><i
+                                        class="bx bx-map ml-1 text-main-neon"></i> Tech Hub</span>
+                            </div>
+                            <h3
+                                class="text-[2.4rem] font-bold text-white tracking-tight group-hover:text-main-neon transition-colors duration-300">
+                                Full Stack Engineer</h3>
+                            <h4 class="text-[1.6rem] text-gray-300 font-medium mb-4">Google Inc.</h4>
+                            <p class="text-[1.45rem] text-gray-400 leading-relaxed">Maintained core interactive feature
+                                profiles, constructed microservices APIs, and managed seamless deployment flows across
+                                secure hybrid server runtimes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="education" class="resume-detail hidden">
+
+                    <h2 class="text-[3.5rem] font-bold mb-2">
+                        My <span class="text-main-neon">Education</span>
+                    </h2>
+
+                    <p class="text-[1.6rem] text-gray-400 mb-10">
+                        Academic foundations and professional training modules.
+                    </p>
+
+
+                    <div
+                        class="resume-list grid grid-cols-[repeat(auto-fit,minmax(30rem,1fr))] gap-8 max-h-[45rem] overflow-y-auto pr-2">
+
+
+                        <!-- Intermediate -->
+                        <div
+                            class="resume-item bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col justify-center shadow-xl">
+
+                            <p class="text-main-neon font-bold text-[1.4rem] mb-2">
+                                2017 - 2019
+                            </p>
+
+                            <h3 class="text-[2.2rem] font-bold text-white">
+                                Intermediate
+                            </h3>
+
+                            <p class="text-[1.5rem] text-gray-300 my-1 font-medium">
+                                Kin Intellectual Model School
+                            </p>
+
+                            <p class="text-[1.4rem] text-gray-400 mt-2">
+                                Completed intermediate education with a strong foundation in
+                                mathematics, problem-solving, and analytical skills.
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- FSc -->
+                        <div
+                            class="resume-item bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col justify-center shadow-xl">
+
+                            <p class="text-main-neon font-bold text-[1.4rem] mb-2">
+                                2021 - 2023
+                            </p>
+
+                            <h3 class="text-[2.2rem] font-bold text-white">
+                                FSc (Pre-Engineering)
+                            </h3>
+
+                            <p class="text-[1.5rem] text-gray-300 my-1 font-medium">
+                                Government Superior Science College
+                            </p>
+
+                            <p class="text-[1.4rem] text-gray-400 mt-2">
+                                Studied mathematics, physics, and analytical concepts that
+                                improved my technical thinking and problem-solving abilities.
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- Web Development -->
+                        <div
+                            class="resume-item bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col justify-center shadow-xl">
+
+                            <p class="text-main-neon font-bold text-[1.4rem] mb-2">
+                                2023 - Present
+                            </p>
+
+                            <h3 class="text-[2.2rem] font-bold text-white">
+                                Front-End Development
+                            </h3>
+
+                            <p class="text-[1.5rem] text-gray-300 my-1 font-medium">
+                                Self Learning / Online Training
+                            </p>
+
+                            <p class="text-[1.4rem] text-gray-400 mt-2">
+                                Developed skills in HTML, CSS, JavaScript, React, Tailwind CSS,
+                                Git, and modern web development practices through real-world
+                                projects.
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- Bachelor -->
+                        <div
+                            class="resume-item bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col justify-center shadow-xl">
+
+                            <p class="text-main-neon font-bold text-[1.4rem] mb-2">
+                                2019 - 2023
+                            </p>
+
+                            <h3 class="text-[2.2rem] font-bold text-white">
+                                Bachelor of Computer Science
+                            </h3>
+
+                            <p class="text-[1.5rem] text-gray-300 my-1 font-medium">
+                                University Name
+                            </p>
+
+                            <p class="text-[1.4rem] text-gray-400 mt-2">
+                                Studied programming, software development, databases, and
+                                computer science fundamentals.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+                <div id="skills" class="resume-detail hidden">
+                    <h2 class="text-[3.5rem] font-bold mb-2">My <span class="text-main-neon">Skills</span></h2>
+                    <p class="text-[1.6rem] text-gray-400 mb-10">Technologies and tools I use to bring designs to life.
+                    </p>
+
+                    <div
+                        class="grid grid-cols-4 gap-8 max-h-[45rem] overflow-y-auto pr-2">
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-brands fa-html5 text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-1 group-hover:scale-100 shadow-lg">HTML5</span>
+                        </div>
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-brands fa-css3-alt text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-1 group-hover:scale-100 shadow-lg">CSS3</span>
+                        </div>
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-brands fa-js text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-1 group-hover:scale-100 shadow-lg">JavaScript</span>
+                        </div>
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-brands fa-react text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-1 group-hover:scale-100 shadow-lg">React.JS</span>
+                        </div>
+                        <!-- Tailwind CSS -->
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-solid fa-wind text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-100 group-hover:scale-100 shadow-lg">
+                                Tailwind CSS
+                            </span>
+                        </div>
+
+
+                        <!-- Bootstrap -->
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-brands fa-bootstrap text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-100 group-hover:scale-100 shadow-lg">
+                                Bootstrap
+                            </span>
+                        </div>
+
+
+                        <!-- Git -->
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-brands fa-git-alt text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-100 group-hover:scale-100 shadow-lg">
+                                Git
+                            </span>
+                        </div>
+
+
+                        <!-- GitHub -->
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-brands fa-github text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-100 group-hover:scale-100 shadow-lg">
+                                GitHub
+                            </span>
+                        </div>
+
+
+                        <!-- Node JS -->
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-brands fa-node-js text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-100 group-hover:scale-100 shadow-lg">
+                                Node.js
+                            </span>
+                        </div>
+
+
+                        <!-- Database -->
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-solid fa-database text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-100 group-hover:scale-100 shadow-lg">
+                                Database
+                            </span>
+                        </div>
+
+
+                        <!-- Figma -->
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-brands fa-figma text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-100 group-hover:scale-100 shadow-lg">
+                                Figma
+                            </span>
+                        </div>
+
+
+                        <!-- VS Code -->
+                        <div
+                            class="resume-item relative bg-bg-second/40 border border-gray-700/50 rounded-2xl p-8 flex flex-col items-center justify-center group h-[10rem] transition-all duration-300 hover:border-main-neon/40">
+                            <i
+                                class="fa-solid fa-code text-[4rem] text-gray-300 transition duration-500 group-hover:text-main-neon"></i>
+
+                            <span
+                                class="absolute -top-[10%] bg-white text-bg-dark text-[1.3rem] font-bold px-4 py-1 rounded-[0.6rem] pointer-events-none opacity-0 scale-90 transition duration-300 group-hover:-top-[15%] group-hover:opacity-100 group-hover:scale-100 shadow-lg">
+                                VS Code
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="about" class="resume-detail hidden">
+
+    <h2 class="text-[3.5rem] font-bold mb-2">
+        About <span class="text-main-neon">Me</span>
+    </h2>
+
+    <p class="text-[1.6rem] text-gray-400 mb-10">
+        Personal details, professional background, and availability.
+    </p>
+
+
+    <div
+        class="grid grid-cols-[repeat(auto-fit,minmax(26rem,1fr))] gap-y-6 gap-x-6 bg-bg-second/30 border border-gray-700/40 p-8 rounded-2xl shadow-xl">
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Name:
+            <span class="text-white ml-2 font-normal">
+                Hassan Abid
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Age:
+            <span class="text-white ml-2 font-normal">
+                21 Years Old
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Location:
+            <span class="text-white ml-2 font-normal">
+                Pakistan
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Nationality:
+            <span class="text-white ml-2 font-normal">
+                Pakistan
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Profession:
+            <span class="text-white ml-2 font-normal">
+                Front-End Developer
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Experience:
+            <span class="text-white ml-2 font-normal">
+                Web Development Projects
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Skills:
+            <span class="text-white ml-2 font-normal">
+                React, JavaScript, Tailwind CSS, WordPress
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Freelance:
+            <span class="text-white ml-2 font-normal">
+                Available
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Services:
+            <span class="text-white ml-2 font-normal">
+                Websites & Web Applications
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Email:
+            <span class="text-white ml-2 font-normal text-ellipsis overflow-hidden">
+                hassanmehsud956@gmail.com
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Availability:
+            <span class="text-white ml-2 font-normal">
+                Open for Remote Work
+            </span>
+        </div>
+
+
+        <div class="text-[1.6rem] text-main-neon font-semibold">
+            Languages:
+            <span class="text-white ml-2 font-normal">
+                English, Pashto, Urdu
+            </span>
+        </div>
+
+
+    </div>
+
+</div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ______________PORTFOLIO SECTION (FULLY COMPLETED GRID)_______________ -->
+    <section class="portfolio px-[7%] py-20 text-white bg-bg-dark">
+    <!-- Header & Category Controls -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+            <span class="text-main-neon text-xl font-semibold tracking-widest uppercase">Portfolio</span>
+            <h2 class="text-5xl md:text-6xl font-bold mt-2">
+                Featured <span class="text-main-neon">Projects</span>
+            </h2>
+        </div>
+
+        <!-- Filter Tabs & Search -->
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 sm:flex-initial">
+                <input type="text" placeholder="Search projects..." class="w-full sm:w-64 bg-bg-second border border-gray-700 focus:border-main-neon text-white text-base rounded-xl px-4 py-2.5 pl-10 outline-none transition">
+                <i class="bx bx-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xl"></i>
+            </div>
+           <button class="px-5 py-2.5 rounded-xl bg-main-neon text-bg-dark font-bold text-base transition hover:shadow-[0_0_15px_rgba(var(--main-neon-rgb),0.4)]">All</button>
+           <a href="fronted.html"> <button class="px-5 py-2.5 rounded-xl bg-bg-second border border-gray-800 text-gray-300 font-medium text-base hover:border-main-neon hover:text-white transition">Frontend</button></a>
+           <a href="fullstack.html"> <button class="px-5 py-2.5 rounded-xl bg-bg-second border border-gray-800 text-gray-300 font-medium text-base hover:border-main-neon hover:text-white transition">Full Stack</button></a>
+        </div>
+    </div>
+
+    <!-- Main Showcase Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        
+        <!-- Left Side: Active/Featured Project Detailed View -->
+        <div class="lg:col-span-5 bg-bg-second border border-gray-800 rounded-3xl p-8 sticky top-10 shadow-2xl backdrop-blur-sm">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-main-neon to-white/20 font-mono">01</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-main-neon/10 text-main-neon border border-main-neon/30">Featured</span>
+            </div>
+
+            <h3 class="text-3xl font-bold text-white mb-4">Frontend Project Layout</h3>
+            
+            <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                A modern responsive dashboard layout built with clean architectural patterns, high performance, and smooth CSS animations.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-8 border-y border-gray-800/80 py-5">
+                <span class="px-3 py-1 bg-bg-dark border border-gray-700/60 rounded-lg text-sm text-main-neon font-medium">HTML5</span>
+                <span class="px-3 py-1 bg-bg-dark border border-gray-700/60 rounded-lg text-sm text-main-neon font-medium">CSS3</span>
+                <span class="px-3 py-1 bg-bg-dark border border-gray-700/60 rounded-lg text-sm text-main-neon font-medium">JavaScript</span>
+                <span class="px-3 py-1 bg-bg-dark border border-gray-700/60 rounded-lg text-sm text-main-neon font-medium">Tailwind CSS</span>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-main-neon text-bg-dark rounded-xl font-bold text-base hover:opacity-90 transition group">
+                    <span>Live Preview</span>
+                    <i class="bx bx-link-external text-xl group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+                <a href="https://github.com/Hassanmsd00" class="inline-flex items-center justify-center p-3.5 bg-bg-dark border border-gray-700 hover:border-main-neon text-white hover:text-main-neon rounded-xl text-2xl transition" title="GitHub Repository">
+                    <i class="bx bxl-github"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Side: Scrollable Cards Grid for All Projects -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+            <!-- Project Card 01 (Selected) -->
+            <a href="https://orktechs.com/">
+            <div class="group relative bg-bg-second border-2 border-main-neon rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-[0_0_20px_rgba(0,0,0,0.3)]">
+                <div class="w-full h-48 bg-bg-dark rounded-xl overflow-hidden relative mb-4 flex items-center justify-center">
+                    <i class="bx bx-laptop text-6xl text-main-neon group-hover:scale-110 transition duration-300"></i>
+                    <div class="absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 text-xs font-mono bg-bg-dark/90 px-2.5 py-1 rounded-md text-main-neon border border-main-neon/30">#01</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2 group-hover:text-main-neon transition">Frontend Layout</h4>
+                <p class="text-sm text-gray-400 line-clamp-2">Interactive responsive presentation interface screen.</p>
+            </div></a>
+
+            <!-- Project Card 02 -->
+           <a href="https://www.sunnahlegal.nl/">
+            <div class="group relative bg-bg-second border border-gray-800 hover:border-main-neon/50 rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-1">
+                <div class="w-full h-48 bg-bg-dark rounded-xl overflow-hidden relative mb-4 flex items-center justify-center">
+                    <i class="bx bx-code-alt text-6xl text-gray-500 group-hover:text-main-neon group-hover:scale-110 transition duration-300"></i>
+                    <div class="absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 text-xs font-mono bg-bg-dark/90 px-2.5 py-1 rounded-md text-gray-400 border border-gray-700">#02</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2 group-hover:text-main-neon transition">E-Commerce App</h4>
+                <p class="text-sm text-gray-400 line-clamp-2">Full-stack store interface with cart & checkout workflow.</p>
+            </div>
+            </a>
+
+            <!-- Project Card 03 -->
+           <a href="https://app.edulanza.com/login">
+            <div class="group relative bg-bg-second border border-gray-800 hover:border-main-neon/50 rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-1">
+                <div class="w-full h-48 bg-bg-dark rounded-xl overflow-hidden relative mb-4 flex items-center justify-center">
+                    <i class="bx bx-mobile-alt text-6xl text-gray-500 group-hover:text-main-neon group-hover:scale-110 transition duration-300"></i>
+                    <div class="absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 text-xs font-mono bg-bg-dark/90 px-2.5 py-1 rounded-md text-gray-400 border border-gray-700">#03</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2 group-hover:text-main-neon transition">Mobile Dashboard</h4>
+                <p class="text-sm text-gray-400 line-clamp-2">Analytics viewer optimized for tablet and mobile viewports.</p>
+            </div>
+            </a>
+
+            <!-- Project Card 04 -->
+             <a href="https://code-with-hassan-2.netlify.app/">
+            <div class="group relative bg-bg-second border border-gray-800 hover:border-main-neon/50 rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-1">
+                <div class="w-full h-48 bg-bg-dark rounded-xl overflow-hidden relative mb-4 flex items-center justify-center">
+                    <i class="bx bx-layer text-6xl text-gray-500 group-hover:text-main-neon group-hover:scale-110 transition duration-300"></i>
+                    <div class="absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 text-xs font-mono bg-bg-dark/90 px-2.5 py-1 rounded-md text-gray-400 border border-gray-700">#04</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2 group-hover:text-main-neon transition">SaaS Web Application</h4>
+                <p class="text-sm text-gray-400 line-clamp-2">Subscription management UI with dynamic data tables.</p>
+            </div>
+            </a>
+
+            <!-- Project Card 05 -->
+             <a href="https://remarkable-speculoos-c9e9c0.netlify.app/">
+            <div class="group relative bg-bg-second border border-gray-800 hover:border-main-neon/50 rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-1">
+                <div class="w-full h-48 bg-bg-dark rounded-xl overflow-hidden relative mb-4 flex items-center justify-center">
+                    <i class="bx bx-layer text-6xl text-gray-500 group-hover:text-main-neon group-hover:scale-110 transition duration-300"></i>
+                    <div class="absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 text-xs font-mono bg-bg-dark/90 px-2.5 py-1 rounded-md text-gray-400 border border-gray-700">#04</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2 group-hover:text-main-neon transition">SaaS Web Application</h4>
+                <p class="text-sm text-gray-400 line-clamp-2">Subscription management UI with dynamic data tables.</p>
+            </div>
+            </a>
+
+            <!-- Project Card 06 -->
+             <a href="https://switzerlanddiaries.com/">
+            <div class="group relative bg-bg-second border border-gray-800 hover:border-main-neon/50 rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-1">
+                <div class="w-full h-48 bg-bg-dark rounded-xl overflow-hidden relative mb-4 flex items-center justify-center">
+                    <i class="bx bx-layer text-6xl text-gray-500 group-hover:text-main-neon group-hover:scale-110 transition duration-300"></i>
+                    <div class="absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 text-xs font-mono bg-bg-dark/90 px-2.5 py-1 rounded-md text-gray-400 border border-gray-700">#04</span>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2 group-hover:text-main-neon transition">SaaS Web Application</h4>
+                <p class="text-sm text-gray-400 line-clamp-2">Subscription management UI with dynamic data tables.</p>
+            </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+   
+
+    <section class="contact px-[9%] py-24 bg-bg-second/20 border-t border-gray-800/40">
+        <h2 class="text-[4.2rem] font-bold text-center mb-4">Let's <span class="text-main-neon">Work Together</span>
+        </h2>
+        <p class="text-[1.6rem] text-gray-400 text-center max-w-xl mx-auto mb-16">Have an exciting idea or an upcoming
+            project setup? Drop me a message and let's craft something amazing.</p>
+
+        <div
+            class="max-w-[85rem] mx-auto bg-bg-second/40 border border-gray-700/40 p-10 lg:p-16 rounded-[2.5rem] shadow-2xl backdrop-blur-sm">
+            <form action="#" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="relative">
+                    <input type="text" required
+                        class="w-full bg-bg-dark/80 border border-gray-700 rounded-xl p-5 text-[1.6rem] text-white focus:border-main-neon focus:outline-none transition peer pt-7 placeholder-transparent"
+                        id="name" placeholder="Full Name">
+                    <label for="name"
+                        class="absolute left-5 top-2 text-[1.2rem] text-main-neon font-medium transition-all peer-placeholder-shown:text-[1.6rem] peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-5 peer-focus:top-2 peer-focus:text-[1.2rem] peer-focus:text-main-neon">Full
+                        Name</label>
+                </div>
+
+                <div class="relative">
+                    <input type="email" required
+                        class="w-full bg-bg-dark/80 border border-gray-700 rounded-xl p-5 text-[1.6rem] text-white focus:border-main-neon focus:outline-none transition peer pt-7 placeholder-transparent"
+                        id="email" placeholder="Email Address">
+                    <label for="email"
+                        class="absolute left-5 top-2 text-[1.2rem] text-main-neon font-medium transition-all peer-placeholder-shown:text-[1.6rem] peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-5 peer-focus:top-2 peer-focus:text-[1.2rem] peer-focus:text-main-neon">Email
+                        Address</label>
+                </div>
+
+                <div class="relative md:col-span-2">
+                    <input type="text" required
+                        class="w-full bg-bg-dark/80 border border-gray-700 rounded-xl p-5 text-[1.6rem] text-white focus:border-main-neon focus:outline-none transition peer pt-7 placeholder-transparent"
+                        id="subject" placeholder="Project Subject">
+                    <label for="subject"
+                        class="absolute left-5 top-2 text-[1.2rem] text-main-neon font-medium transition-all peer-placeholder-shown:text-[1.6rem] peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-5 peer-focus:top-2 peer-focus:text-[1.2rem] peer-focus:text-main-neon">Project
+                        Subject</label>
+                </div>
+
+                <div class="relative md:col-span-2">
+                    <textarea required rows="5"
+                        class="w-full bg-bg-dark/80 border border-gray-700 rounded-xl p-5 text-[1.6rem] text-white focus:border-main-neon focus:outline-none transition peer pt-7 placeholder-transparent resize-none"
+                        id="message" placeholder="Your Message"></textarea>
+                    <label for="message"
+                        class="absolute left-5 top-2 text-[1.2rem] text-main-neon font-medium transition-all peer-placeholder-shown:text-[1.6rem] peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-5 peer-focus:top-2 peer-focus:text-[1.2rem] peer-focus:text-main-neon">Your
+                        Message</label>
+                </div>
+
+                <div class="md:col-span-2 text-center mt-4">
+                    <button type="submit"
+                        class="inline-flex items-center gap-3 px-12 py-4 bg-main-neon border-2 border-main-neon text-bg-dark font-bold text-[1.6rem] rounded-xl shadow-[0_0_15px_rgba(124,240,61,0.2)] hover:bg-transparent hover:text-main-neon hover:shadow-[0_0_25px_rgba(124,240,61,0.4)] transition duration-300 cursor-pointer">
+                        Send Message <i class="bx bx-paper-plane text-[2rem]"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer
+        class="bg-bg-dark border-t border-gray-800/80 px-[9%] py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <p class="text-[1.4rem] text-gray-400 text-center sm:text-left">
+            &copy; 2026 <span class="text-white font-semibold">Hassan Abid</span>. All Rights Reserved.
+        </p>
+
+        <a href="#"
+            class="inline-flex p-3 bg-bg-second text-white border border-gray-700 text-[2.2rem] rounded-xl hover:border-main-neon hover:text-main-neon hover:-translate-y-1 transition duration-300 shadow-md">
+            <i class="bx bx-up-arrow-alt"></i>
+        </a>
+    </footer>
+</body>
+
+
+
+<!-- peopleperhour/ remotejob.i/ touring.com/ nokarigulf -->
+
+</html>
+
+<script src="script.js"></script>
+</body>
+
+</html>
