@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — chosen with UI UX Pro Max (Dark Mode OLED style, Tech Startup type pairing)
+  and tuned to the photo: lens-blue accent, dune-sand secondary, deep black base.
+  Change --color-lens to re-skin the whole site in one line.
+*/
+@theme inline {
+  --color-ink: #05070a;
+  --color-panel: #0c1118;
+  --color-panel-2: #121a24;
+  --color-line: #1c2735;
+  --color-lens: #4cc9f0;
+  --color-lens-deep: #2f6bff;
+  --color-sand: #e6d8b8;
+  --color-fog: #aab6c5;
+  --color-snow: #f4f7fb;
+
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  background: var(--color-ink);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-snow);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-lens);
+  color: var(--color-ink);
+}
+
+/* Visible keyboard focus everywhere (UI UX Pro Max: accessibility, critical) */
+:focus-visible {
+  outline: 2px solid var(--color-lens);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Outlined role text in the hero (kept from the original design) */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-lens);
+}
+
+/* Infinite ribbon — CSS-driven so it never touches the main thread */
+@keyframes ribbon-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ribbon-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: ribbon-left 38s linear infinite;
+}
+.ribbon-set {
+  display: flex;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+.ribbon-track.reverse {
+  animation-name: ribbon-right;
+}
+.ribbon:hover .ribbon-track,
+.ribbon:focus-within .ribbon-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track {
+    animation: none;
+    width: auto;
+  }
+  .ribbon-set {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ribbon-set[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Slim scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
